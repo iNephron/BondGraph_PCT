@@ -1,20 +1,9 @@
+import math
+
 import numpy as np
-import scipy
-import math
-import pandas as pd
-import matplotlib.cm as cm
-import decimal
-import pprint
-import pickle
-import math
+
 import PCT_GLOB_new
 from PCT_GLOB_new import *
-from scipy.integrate import odeint
-import altair as alt
-import scipy.optimize
-import matplotlib.pyplot as plt
-import matplotlib.gridspec as gridspec
-from matplotlib.pyplot import figure
 
 
 def diff_volume_flow(lp, pa, pb, ca, cb, reflect, a):
@@ -178,8 +167,6 @@ solver = 1
 
 def dSdt(tt, S, solver, Param):
 
-    decimal.getcontext().prec = 123
-
     ci_na, ci_k, ci_cl, ci_hco3, ci_gluc, ce_na, ce_k, ce_cl, ce_hco3, ce_gluc, clvl, chvl,  vi,  ve,  p_i,  pe = S
     param_csf = 1
     # Solute Concentrations
@@ -310,10 +297,24 @@ def dSdt(tt, S, solver, Param):
         return rtrn
 
 
-tt = np.linspace(0, tf, T_F)
+if __name__ == "__main__":
+    import pickle
+    import pprint
+
+    import altair as alt
+    import matplotlib.cm as cm
+    import matplotlib.gridspec as gridspec
+    import matplotlib.pyplot as plt
+    import pandas as pd
+    import scipy
+    import scipy.optimize
+    from matplotlib.pyplot import figure
+    from scipy.integrate import odeint
+
+    tt = np.linspace(0, tf, T_F)
 
 Figure_default = 0
-if Figure_default:
+if __name__ == "__main__" and Figure_default:
     S_0 = (ci_na_init, ci_k_init, ci_cl_init, ci_hco3_init, ci_gluc_init, ce_na_init, ce_k_init, ce_cl_init, ce_hco3_init, ce_gluc_init,  clvl_init,  chvl0_init,  vi_init,    ve_init,  p_i_init, pe_init)
     Param =[1, 1, 1, 1, 1, 1]
     sol = odeint(dSdt, y0=S_0, t=tt, tfirst=True, args=(solver, Param))
@@ -468,7 +469,7 @@ if Figure_default:
     print(vi)
     plt.show()
 Figure_No_ClHCO3 = 0
-if Figure_No_ClHCO3:
+if __name__ == "__main__" and Figure_No_ClHCO3:
     S_0 = (ci_na_init, ci_k_init, ci_cl_init, ci_hco3_init, ci_gluc_init, ce_na_init, ce_k_init, ce_cl_init , ce_hco3_init, ce_gluc_init,  clvl_init,  chvl0_init,  vi_init,    ve_init,  p_i_init, pe_init)
     tt = np.linspace(0, tf, T_F )
     Param =[0, 1, 1, 1, 1, 1]
@@ -602,7 +603,7 @@ if Figure_No_ClHCO3:
     plt.show()
 
 Figure_No_NaGluc = 1
-if Figure_No_NaGluc:
+if __name__ == "__main__" and Figure_No_NaGluc:
     S_0 = (ci_na_init, ci_k_init, ci_cl_init, ci_hco3_init, ci_gluc_init, ce_na_init, ce_k_init, ce_cl_init , ce_hco3_init, ce_gluc_init,  clvl_init,  chvl0_init,  vi_init,    ve_init,  p_i_init, pe_init)
     tt = np.linspace(0, tf, T_F)
     Param =[1, 0, 1, 1, 1, 1]
@@ -748,7 +749,7 @@ if Figure_No_NaGluc:
     # ax2 = ax2.plot(tt, fluxes[ 2 ][0], 'r', tt, fluxes[ 2 ][2], 'r', tt, fluxes[ 2 ][3], 'k', tt, fluxes[ 2 ][4], 'y')
     plt.show()
 Figure_No_Na_Cl_HCO3 = 0
-if Figure_No_Na_Cl_HCO3:
+if __name__ == "__main__" and Figure_No_Na_Cl_HCO3:
     S_0 = (
         ci_na_init, ci_k_init, ci_cl_init, ci_hco3_init, ci_gluc_init, ce_na_init, ce_k_init, ce_cl_init,
         ce_hco3_init,
@@ -906,7 +907,7 @@ if Figure_No_Na_Cl_HCO3:
                    fluxes[ 2 ][ 3 ], 'k', tt, fluxes[ 2 ][ 4 ], 'y')
     plt.show()
 Figure_No_NaK = 0
-if Figure_No_NaK:
+if __name__ == "__main__" and Figure_No_NaK:
     S_0 = (
         ci_na_init, ci_k_init, ci_cl_init, ci_hco3_init, ci_gluc_init, ce_na_init, ce_k_init, ce_cl_init, ce_hco3_init,
         ce_gluc_init, clvl_init, chvl0_init, vi_init, ve_init, p_i_init, pe_init)
@@ -1057,7 +1058,7 @@ if Figure_No_NaK:
     plt.show()
 
 Figure_No_KCl = 0
-if Figure_No_KCl:
+if __name__ == "__main__" and Figure_No_KCl:
     S_0 = (
         ci_na_init, ci_k_init, ci_cl_init, ci_hco3_init, ci_gluc_init, ce_na_init, ce_k_init, ce_cl_init,
         ce_hco3_init,
@@ -1210,7 +1211,7 @@ if Figure_No_KCl:
                    fluxes[ 2 ][ 3 ], 'k', tt, fluxes[ 2 ][ 4 ], 'y')
     plt.show()
 Figure_No_Na_HCO3 = 0
-if Figure_No_Na_HCO3:
+if __name__ == "__main__" and Figure_No_Na_HCO3:
     S_0 = (
         ci_na_init, ci_k_init, ci_cl_init, ci_hco3_init, ci_gluc_init, ce_na_init, ce_k_init, ce_cl_init,
         ce_hco3_init,
@@ -1368,7 +1369,7 @@ Figure_6B = 0
 Figure_8A = 0
 Figure_8B = 1
 
-if Figure_6A:
+if __name__ == "__main__" and Figure_6A:
     f = open('C:/Users/lnor300/Documents/BondGraph_Project/Leyla_BondGraph_W_PCT_E_Model/W_PCT_E_PYTHON/MI_Receptors_Default.py', 'rb')
     read_file = f.read()
     my_loaded_list0 = pickle.loads(read_file)
@@ -1474,7 +1475,7 @@ if Figure_6A:
     )
     chart.show()
 
-if Figure_6B:
+if __name__ == "__main__" and Figure_6B:
     f = open('C:/Users/lnor300/Documents/BondGraph_Project/Leyla_BondGraph_W_PCT_E_Model/W_PCT_E_PYTHON/MI_Receptors_Default.py', 'rb')
     read_file = f.read()
     my_loaded_list0 = pickle.loads(read_file)
@@ -1533,7 +1534,7 @@ if Figure_6B:
     )
     chart.show()
 
-if Figure_8A:
+if __name__ == "__main__" and Figure_8A:
     f = open('C:/Users/lnor300/Documents/BondGraph_Project/Leyla_BondGraph_W_PCT_E_Model/W_PCT_E_PYTHON/MI_Receptors_Default.py', 'rb')
     read_file = f.read()
     my_loaded_list0 = pickle.loads(read_file)
@@ -1634,7 +1635,7 @@ if Figure_8A:
     )
     chart.show()
 
-if Figure_8B:
+if __name__ == "__main__" and Figure_8B:
     f = open('C:/Users/lnor300/Documents/BondGraph_Project/Leyla_BondGraph_W_PCT_E_Model/W_PCT_E_PYTHON/MI_Receptors_Default.py', 'rb')
     read_file = f.read()
     my_loaded_list0 = pickle.loads(read_file)
