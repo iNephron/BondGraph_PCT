@@ -38,7 +38,9 @@ cs_k = 0.0049
 cs_cl = 0.1132
 cs_hco3 = 0.024
 cs_gluc = 0.005
-print("that's the PCT_GLOB_new")
+
+if __name__ == "__main__":
+    print("that's the PCT_GLOB_new")
 
 cm_na = 0.140
 cm_k = 0.0049
