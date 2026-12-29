@@ -1419,7 +1419,7 @@ if Figure_6A:
     flux_ie = np.reshape(flux_ie, (3,4))
 
 
-    flux_es = (np.array(my_loaded_list0[ 'feks' ]), np.array(my_loaded_list1[ 'feks' ]), np.array(my_loaded_list1[ 'feks' ]))
+    flux_es = (np.array(my_loaded_list0[ 'feks' ]), np.array(my_loaded_list1[ 'feks' ]), np.array(my_loaded_list2[ 'feks' ]))
     print('flux_es', flux_es)
     flux_es = tuple([ x * scale_factor for x in flux_es ])
     flux_es = np.reshape(flux_es, (1,12))
@@ -1579,7 +1579,7 @@ if Figure_8A:
     flux_ie = np.reshape(flux_ie, (3,4))
 
 
-    flux_es = (np.array(my_loaded_list0[ 'feks' ]), np.array(my_loaded_list1[ 'feks' ]), np.array(my_loaded_list1[ 'feks' ]))
+    flux_es = (np.array(my_loaded_list0[ 'feks' ]), np.array(my_loaded_list1[ 'feks' ]), np.array(my_loaded_list2[ 'feks' ]))
     print('flux_es', flux_es)
     flux_es = tuple([ x * scale_factor for x in flux_es ])
     flux_es = np.reshape(flux_es, (1,12))
