@@ -340,30 +340,30 @@ if Figure_default:
     fluxes = dSdt(tt, S, solver, Param)
     na_nagluc_mi, gluc_nagluc_mi = fluxes[0]
     cl_clhco3_mi , hco3_clhco3_mi = fluxes[1]
-    na_active_transport_mi, cl_active_transport_mi, k_active_transport_mi, hco3_active_transport_mi, gluc_active_transport_mi = fluxes[2]
-    fikm_c_na, fikm_c_cl, fikm_c_k, fikm_c_hco3, fikm_c_gluc = fluxes[3]
-    fikm_na, fikm_cl, fikm_k, fikm_hco3, fikm_gluc = fluxes[4]
+    na_active_transport_mi, k_active_transport_mi, cl_active_transport_mi, hco3_active_transport_mi, gluc_active_transport_mi = fluxes[2]
+    fikm_c_na, fikm_c_k, fikm_c_cl, fikm_c_hco3, fikm_c_gluc = fluxes[3]
+    fikm_na, fikm_k, fikm_cl, fikm_hco3, fikm_gluc = fluxes[4]
     fivm = fluxes[5]
     k_kcl_is, cl_kcl_is  = fluxes[6]
     na_nak_is,  k_nak_is  =  fluxes[7]
     na_nacl_hco3_is,cl_nacl_hco3_is,hco3_nacl_hco3_is = fluxes[8]
     na_nahco3_is, hco3_nahco3_is = fluxes[9]
-    na_active_transport_is, cl_active_transport_is, k_active_transport_is, hco3_active_transport_is, gluc_active_transport_is = fluxes[10]
-    fiks_c_na, fiks_c_cl, fiks_c_k, fiks_c_hco3, fiks_c_gluc = fluxes[11]
-    fiks_na, fiks_cl, fiks_k, fiks_hco3, fiks_gluc = fluxes[12]
+    na_active_transport_is, k_active_transport_is, cl_active_transport_is, hco3_active_transport_is, gluc_active_transport_is = fluxes[10]
+    fiks_c_na, fiks_c_k, fiks_c_cl, fiks_c_hco3, fiks_c_gluc = fluxes[11]
+    fiks_na, fiks_k, fiks_cl, fiks_hco3, fiks_gluc = fluxes[12]
     fivs = fluxes[13]
 
-    fike_c_na, fike_c_cl, fike_c_k, fike_c_hco3, fike_c_gluc = fluxes[ 14 ]
-    fike_na, fike_cl, fike_k, fike_hco3, fike_gluc = fluxes[ 15 ]
+    fike_c_na, fike_c_k, fike_c_cl, fike_c_hco3, fike_c_gluc = fluxes[ 14 ]
+    fike_na, fike_k, fike_cl, fike_hco3, fike_gluc = fluxes[ 15 ]
     five = fluxes[ 16 ]
 
-    fekm_c_na, fekm_c_cl, fekm_c_k, fekm_c_hco3, fekm_c_gluc = fluxes[ 17 ]
-    fekm_na, fekm_cl, fekm_k, fekm_hco3, fekm_gluc = fluxes[ 18 ]
+    fekm_c_na, fekm_c_k, fekm_c_cl, fekm_c_hco3, fekm_c_gluc = fluxes[ 17 ]
+    fekm_na, fekm_k, fekm_cl, fekm_hco3, fekm_gluc = fluxes[ 18 ]
     fevm = fluxes[ 19 ]
 
 
-    feks_c_na, feks_c_cl, feks_c_k, feks_c_hco3, feks_c_gluc = fluxes[ 20 ]
-    feks_na, feks_cl, feks_k, feks_hco3, feks_gluc = fluxes[ 21]
+    feks_c_na, feks_c_k, feks_c_cl, feks_c_hco3, feks_c_gluc = fluxes[ 20 ]
+    feks_na, feks_k, feks_cl, feks_hco3, feks_gluc = fluxes[ 21]
     fevs = fluxes[ 22 ]
 
     default = {'na':[ fekm_na[ -1 ], fikm_na[ -1 ], fiks_na[ -1 ], fike_na[ -1 ], feks_na[ -1 ] ],
@@ -495,29 +495,29 @@ if Figure_No_ClHCO3:
     fluxes = dSdt(tt, S, solver,Param)
     na_nagluc_mi, gluc_nagluc_mi = fluxes[0]
     cl_clhco3_mi , hco3_clhco3_mi = fluxes[1]
-    na_active_transport_mi, cl_active_transport_mi, k_active_transport_mi, hco3_active_transport_mi, gluc_active_transport_mi = fluxes[2]
-    fikm_c_na, fikm_c_cl, fikm_c_k, fikm_c_hco3, fikm_c_gluc = fluxes[3]
-    fikm_na, fikm_cl, fikm_k, fikm_hco3, fikm_gluc = fluxes[4]
+    na_active_transport_mi, k_active_transport_mi, cl_active_transport_mi, hco3_active_transport_mi, gluc_active_transport_mi = fluxes[2]
+    fikm_c_na, fikm_c_k, fikm_c_cl, fikm_c_hco3, fikm_c_gluc = fluxes[3]
+    fikm_na, fikm_k, fikm_cl, fikm_hco3, fikm_gluc = fluxes[4]
     fivm = fluxes[5]
     k_kcl_is, cl_kcl_is  = fluxes[6]
     na_nak_is,  k_nak_is  =  fluxes[7]
     na_nacl_hco3_is,cl_nacl_hco3_is,hco3_nacl_hco3_is = fluxes[8]
     na_nahco3_is, hco3_nahco3_is = fluxes[9]
-    na_active_transport_is, cl_active_transport_is, k_active_transport_is, hco3_active_transport_is, gluc_active_transport_is = fluxes[10]
-    fiks_c_na, fiks_c_cl, fiks_c_k, fiks_c_hco3, fiks_c_gluc = fluxes[11]
-    fiks_na, fiks_cl, fiks_k, fiks_hco3, fiks_gluc = fluxes[12]
+    na_active_transport_is, k_active_transport_is, cl_active_transport_is, hco3_active_transport_is, gluc_active_transport_is = fluxes[10]
+    fiks_c_na, fiks_c_k, fiks_c_cl, fiks_c_hco3, fiks_c_gluc = fluxes[11]
+    fiks_na, fiks_k, fiks_cl, fiks_hco3, fiks_gluc = fluxes[12]
     fivs = fluxes[13]
 
-    fike_c_na, fike_c_cl, fike_c_k, fike_c_hco3, fike_c_gluc = fluxes[ 14 ]
-    fike_na, fike_cl, fike_k, fike_hco3, fike_gluc = fluxes[ 15 ]
+    fike_c_na, fike_c_k, fike_c_cl, fike_c_hco3, fike_c_gluc = fluxes[ 14 ]
+    fike_na, fike_k, fike_cl, fike_hco3, fike_gluc = fluxes[ 15 ]
     five = fluxes[ 16 ]
 
-    fekm_c_na, fekm_c_cl, fekm_c_k, fekm_c_hco3, fekm_c_gluc = fluxes[ 17 ]
-    fekm_na, fekm_cl, fekm_k, fekm_hco3, fekm_gluc = fluxes[ 18 ]
+    fekm_c_na, fekm_c_k, fekm_c_cl, fekm_c_hco3, fekm_c_gluc = fluxes[ 17 ]
+    fekm_na, fekm_k, fekm_cl, fekm_hco3, fekm_gluc = fluxes[ 18 ]
     fevm = fluxes[ 19 ]
 
-    feks_c_na, feks_c_cl, feks_c_k, feks_c_hco3, feks_c_gluc = fluxes[ 20 ]
-    feks_na, feks_cl, feks_k, feks_hco3, feks_gluc = fluxes[ 21]
+    feks_c_na, feks_c_k, feks_c_cl, feks_c_hco3, feks_c_gluc = fluxes[ 20 ]
+    feks_na, feks_k, feks_cl, feks_hco3, feks_gluc = fluxes[ 21]
     fevs = fluxes[ 22 ]
 
     No_ClHCO3 = {'na':[ fekm_na[ -1 ], fikm_na[ -1 ], fiks_na[ -1 ], fike_na[ -1 ], feks_na[ -1 ] ],
@@ -629,30 +629,30 @@ if Figure_No_NaGluc:
     fluxes = dSdt(tt, S, solver,Param)
     na_nagluc_mi, gluc_nagluc_mi = fluxes[0]
     cl_clhco3_mi , hco3_clhco3_mi = fluxes[1]
-    na_active_transport_mi, cl_active_transport_mi, k_active_transport_mi, hco3_active_transport_mi, gluc_active_transport_mi = fluxes[2]
-    fikm_c_na, fikm_c_cl, fikm_c_k, fikm_c_hco3, fikm_c_gluc = fluxes[3]
-    fikm_na, fikm_cl, fikm_k, fikm_hco3, fikm_gluc = fluxes[4]
+    na_active_transport_mi, k_active_transport_mi, cl_active_transport_mi, hco3_active_transport_mi, gluc_active_transport_mi = fluxes[2]
+    fikm_c_na, fikm_c_k, fikm_c_cl, fikm_c_hco3, fikm_c_gluc = fluxes[3]
+    fikm_na, fikm_k, fikm_cl, fikm_hco3, fikm_gluc = fluxes[4]
     fivm = fluxes[5]
     k_kcl_is, cl_kcl_is  = fluxes[6]
     na_nak_is,  k_nak_is  =  fluxes[7]
     na_nacl_hco3_is,cl_nacl_hco3_is,hco3_nacl_hco3_is = fluxes[8]
     na_nahco3_is, hco3_nahco3_is = fluxes[9]
-    na_active_transport_is, cl_active_transport_is, k_active_transport_is, hco3_active_transport_is, gluc_active_transport_is = fluxes[10]
-    fiks_c_na, fiks_c_cl, fiks_c_k, fiks_c_hco3, fiks_c_gluc = fluxes[11]
-    fiks_na, fiks_cl, fiks_k, fiks_hco3, fiks_gluc = fluxes[12]
+    na_active_transport_is, k_active_transport_is, cl_active_transport_is, hco3_active_transport_is, gluc_active_transport_is = fluxes[10]
+    fiks_c_na, fiks_c_k, fiks_c_cl, fiks_c_hco3, fiks_c_gluc = fluxes[11]
+    fiks_na, fiks_k, fiks_cl, fiks_hco3, fiks_gluc = fluxes[12]
     fivs = fluxes[13]
 
-    fike_c_na, fike_c_cl, fike_c_k, fike_c_hco3, fike_c_gluc = fluxes[ 14 ]
-    fike_na, fike_cl, fike_k, fike_hco3, fike_gluc = fluxes[ 15 ]
+    fike_c_na, fike_c_k, fike_c_cl, fike_c_hco3, fike_c_gluc = fluxes[ 14 ]
+    fike_na, fike_k, fike_cl, fike_hco3, fike_gluc = fluxes[ 15 ]
     five = fluxes[ 16 ]
 
-    fekm_c_na, fekm_c_cl, fekm_c_k, fekm_c_hco3, fekm_c_gluc = fluxes[ 17 ]
-    fekm_na, fekm_cl, fekm_k, fekm_hco3, fekm_gluc = fluxes[ 18 ]
+    fekm_c_na, fekm_c_k, fekm_c_cl, fekm_c_hco3, fekm_c_gluc = fluxes[ 17 ]
+    fekm_na, fekm_k, fekm_cl, fekm_hco3, fekm_gluc = fluxes[ 18 ]
     fevm = fluxes[ 19 ]
 
 
-    feks_c_na, feks_c_cl, feks_c_k, feks_c_hco3, feks_c_gluc = fluxes[ 20 ]
-    feks_na, feks_cl, feks_k, feks_hco3, feks_gluc = fluxes[ 21]
+    feks_c_na, feks_c_k, feks_c_cl, feks_c_hco3, feks_c_gluc = fluxes[ 20 ]
+    feks_na, feks_k, feks_cl, feks_hco3, feks_gluc = fluxes[ 21]
     fevs = fluxes[ 22 ]
 
 
@@ -785,31 +785,31 @@ if Figure_No_Na_Cl_HCO3:
 
     na_nagluc_mi, gluc_nagluc_mi = fluxes[ 0 ]
     cl_clhco3_mi, hco3_clhco3_mi = fluxes[ 1 ]
-    na_active_transport_mi, cl_active_transport_mi, k_active_transport_mi, hco3_active_transport_mi, gluc_active_transport_mi = \
+    na_active_transport_mi, k_active_transport_mi, cl_active_transport_mi, hco3_active_transport_mi, gluc_active_transport_mi = \
         fluxes[ 2 ]
-    fikm_c_na, fikm_c_cl, fikm_c_k, fikm_c_hco3, fikm_c_gluc = fluxes[ 3 ]
-    fikm_na, fikm_cl, fikm_k, fikm_hco3, fikm_gluc = fluxes[ 4 ]
+    fikm_c_na, fikm_c_k, fikm_c_cl, fikm_c_hco3, fikm_c_gluc = fluxes[ 3 ]
+    fikm_na, fikm_k, fikm_cl, fikm_hco3, fikm_gluc = fluxes[ 4 ]
     fivm = fluxes[ 5 ]
     k_kcl_is, cl_kcl_is = fluxes[ 6 ]
     na_nak_is, k_nak_is = fluxes[ 7 ]
     na_nacl_hco3_is, cl_nacl_hco3_is, hco3_nacl_hco3_is = fluxes[ 8 ]
     na_nahco3_is, hco3_nahco3_is = fluxes[ 9 ]
-    na_active_transport_is, cl_active_transport_is, k_active_transport_is, hco3_active_transport_is, gluc_active_transport_is = \
+    na_active_transport_is, k_active_transport_is, cl_active_transport_is, hco3_active_transport_is, gluc_active_transport_is = \
         fluxes[ 10 ]
-    fiks_c_na, fiks_c_cl, fiks_c_k, fiks_c_hco3, fiks_c_gluc = fluxes[ 11 ]
-    fiks_na, fiks_cl, fiks_k, fiks_hco3, fiks_gluc = fluxes[ 12 ]
+    fiks_c_na, fiks_c_k, fiks_c_cl, fiks_c_hco3, fiks_c_gluc = fluxes[ 11 ]
+    fiks_na, fiks_k, fiks_cl, fiks_hco3, fiks_gluc = fluxes[ 12 ]
     fivs = fluxes[ 13 ]
 
-    fike_c_na, fike_c_cl, fike_c_k, fike_c_hco3, fike_c_gluc = fluxes[ 14 ]
-    fike_na, fike_cl, fike_k, fike_hco3, fike_gluc = fluxes[ 15 ]
+    fike_c_na, fike_c_k, fike_c_cl, fike_c_hco3, fike_c_gluc = fluxes[ 14 ]
+    fike_na, fike_k, fike_cl, fike_hco3, fike_gluc = fluxes[ 15 ]
     five = fluxes[ 16 ]
 
-    fekm_c_na, fekm_c_cl, fekm_c_k, fekm_c_hco3, fekm_c_gluc = fluxes[ 17 ]
-    fekm_na, fekm_cl, fekm_k, fekm_hco3, fekm_gluc = fluxes[ 18 ]
+    fekm_c_na, fekm_c_k, fekm_c_cl, fekm_c_hco3, fekm_c_gluc = fluxes[ 17 ]
+    fekm_na, fekm_k, fekm_cl, fekm_hco3, fekm_gluc = fluxes[ 18 ]
     fevm = fluxes[ 19 ]
 
-    feks_c_na, feks_c_cl, feks_c_k, feks_c_hco3, feks_c_gluc = fluxes[ 20 ]
-    feks_na, feks_cl, feks_k, feks_hco3, feks_gluc = fluxes[ 21 ]
+    feks_c_na, feks_c_k, feks_c_cl, feks_c_hco3, feks_c_gluc = fluxes[ 20 ]
+    feks_na, feks_k, feks_cl, feks_hco3, feks_gluc = fluxes[ 21 ]
     fevs = fluxes[ 22 ]
 
     No_Na_Cl_HCO3= {'na':[ fekm_na[ -1 ], fikm_na[ -1 ], fiks_na[ -1 ], fike_na[ -1 ], feks_na[ -1 ] ],
@@ -935,31 +935,31 @@ if Figure_No_NaK:
     fluxes = dSdt(tt, S, solver, Param)
     na_nagluc_mi, gluc_nagluc_mi = fluxes[ 0 ]
     cl_clhco3_mi, hco3_clhco3_mi = fluxes[ 1 ]
-    na_active_transport_mi, cl_active_transport_mi, k_active_transport_mi, hco3_active_transport_mi, gluc_active_transport_mi = \
+    na_active_transport_mi, k_active_transport_mi, cl_active_transport_mi, hco3_active_transport_mi, gluc_active_transport_mi = \
         fluxes[ 2 ]
-    fikm_c_na, fikm_c_cl, fikm_c_k, fikm_c_hco3, fikm_c_gluc = fluxes[ 3 ]
-    fikm_na, fikm_cl, fikm_k, fikm_hco3, fikm_gluc = fluxes[ 4 ]
+    fikm_c_na, fikm_c_k, fikm_c_cl, fikm_c_hco3, fikm_c_gluc = fluxes[ 3 ]
+    fikm_na, fikm_k, fikm_cl, fikm_hco3, fikm_gluc = fluxes[ 4 ]
     fivm = fluxes[ 5 ]
     k_kcl_is, cl_kcl_is = fluxes[ 6 ]
     na_nak_is, k_nak_is = fluxes[ 7 ]
     na_nacl_hco3_is, cl_nacl_hco3_is, hco3_nacl_hco3_is = fluxes[ 8 ]
     na_nahco3_is, hco3_nahco3_is = fluxes[ 9 ]
-    na_active_transport_is, cl_active_transport_is, k_active_transport_is, hco3_active_transport_is, gluc_active_transport_is = \
+    na_active_transport_is, k_active_transport_is, cl_active_transport_is, hco3_active_transport_is, gluc_active_transport_is = \
         fluxes[ 10 ]
-    fiks_c_na, fiks_c_cl, fiks_c_k, fiks_c_hco3, fiks_c_gluc = fluxes[ 11 ]
-    fiks_na, fiks_cl, fiks_k, fiks_hco3, fiks_gluc = fluxes[ 12 ]
+    fiks_c_na, fiks_c_k, fiks_c_cl, fiks_c_hco3, fiks_c_gluc = fluxes[ 11 ]
+    fiks_na, fiks_k, fiks_cl, fiks_hco3, fiks_gluc = fluxes[ 12 ]
     fivs = fluxes[ 13 ]
 
-    fike_c_na, fike_c_cl, fike_c_k, fike_c_hco3, fike_c_gluc = fluxes[ 14 ]
-    fike_na, fike_cl, fike_k, fike_hco3, fike_gluc = fluxes[ 15 ]
+    fike_c_na, fike_c_k, fike_c_cl, fike_c_hco3, fike_c_gluc = fluxes[ 14 ]
+    fike_na, fike_k, fike_cl, fike_hco3, fike_gluc = fluxes[ 15 ]
     five = fluxes[ 16 ]
 
-    fekm_c_na, fekm_c_cl, fekm_c_k, fekm_c_hco3, fekm_c_gluc = fluxes[ 17 ]
-    fekm_na, fekm_cl, fekm_k, fekm_hco3, fekm_gluc = fluxes[ 18 ]
+    fekm_c_na, fekm_c_k, fekm_c_cl, fekm_c_hco3, fekm_c_gluc = fluxes[ 17 ]
+    fekm_na, fekm_k, fekm_cl, fekm_hco3, fekm_gluc = fluxes[ 18 ]
     fevm = fluxes[ 19 ]
 
-    feks_c_na, feks_c_cl, feks_c_k, feks_c_hco3, feks_c_gluc = fluxes[ 20 ]
-    feks_na, feks_cl, feks_k, feks_hco3, feks_gluc = fluxes[ 21 ]
+    feks_c_na, feks_c_k, feks_c_cl, feks_c_hco3, feks_c_gluc = fluxes[ 20 ]
+    feks_na, feks_k, feks_cl, feks_hco3, feks_gluc = fluxes[ 21 ]
     fevs = fluxes[ 22 ]
 
     No_NaK = {'na':[ fekm_na[ -1 ], fikm_na[ -1 ], fiks_na[ -1 ], fike_na[ -1 ], feks_na[ -1 ] ],
@@ -1089,31 +1089,31 @@ if Figure_No_KCl:
 
     na_nagluc_mi, gluc_nagluc_mi = fluxes[ 0 ]
     cl_clhco3_mi, hco3_clhco3_mi = fluxes[ 1 ]
-    na_active_transport_mi, cl_active_transport_mi, k_active_transport_mi, hco3_active_transport_mi, gluc_active_transport_mi = \
+    na_active_transport_mi, k_active_transport_mi, cl_active_transport_mi, hco3_active_transport_mi, gluc_active_transport_mi = \
         fluxes[ 2 ]
-    fikm_c_na, fikm_c_cl, fikm_c_k, fikm_c_hco3, fikm_c_gluc = fluxes[ 3 ]
-    fikm_na, fikm_cl, fikm_k, fikm_hco3, fikm_gluc = fluxes[ 4 ]
+    fikm_c_na, fikm_c_k, fikm_c_cl, fikm_c_hco3, fikm_c_gluc = fluxes[ 3 ]
+    fikm_na, fikm_k, fikm_cl, fikm_hco3, fikm_gluc = fluxes[ 4 ]
     fivm = fluxes[ 5 ]
     k_kcl_is, cl_kcl_is = fluxes[ 6 ]
     na_nak_is, k_nak_is = fluxes[ 7 ]
     na_nacl_hco3_is, cl_nacl_hco3_is, hco3_nacl_hco3_is = fluxes[ 8 ]
     na_nahco3_is, hco3_nahco3_is = fluxes[ 9 ]
-    na_active_transport_is, cl_active_transport_is, k_active_transport_is, hco3_active_transport_is, gluc_active_transport_is = \
+    na_active_transport_is, k_active_transport_is, cl_active_transport_is, hco3_active_transport_is, gluc_active_transport_is = \
         fluxes[ 10 ]
-    fiks_c_na, fiks_c_cl, fiks_c_k, fiks_c_hco3, fiks_c_gluc = fluxes[ 11 ]
-    fiks_na, fiks_cl, fiks_k, fiks_hco3, fiks_gluc = fluxes[ 12 ]
+    fiks_c_na, fiks_c_k, fiks_c_cl, fiks_c_hco3, fiks_c_gluc = fluxes[ 11 ]
+    fiks_na, fiks_k, fiks_cl, fiks_hco3, fiks_gluc = fluxes[ 12 ]
     fivs = fluxes[ 13 ]
 
-    fike_c_na, fike_c_cl, fike_c_k, fike_c_hco3, fike_c_gluc = fluxes[ 14 ]
-    fike_na, fike_cl, fike_k, fike_hco3, fike_gluc = fluxes[ 15 ]
+    fike_c_na, fike_c_k, fike_c_cl, fike_c_hco3, fike_c_gluc = fluxes[ 14 ]
+    fike_na, fike_k, fike_cl, fike_hco3, fike_gluc = fluxes[ 15 ]
     five = fluxes[ 16 ]
 
-    fekm_c_na, fekm_c_cl, fekm_c_k, fekm_c_hco3, fekm_c_gluc = fluxes[ 17 ]
-    fekm_na, fekm_cl, fekm_k, fekm_hco3, fekm_gluc = fluxes[ 18 ]
+    fekm_c_na, fekm_c_k, fekm_c_cl, fekm_c_hco3, fekm_c_gluc = fluxes[ 17 ]
+    fekm_na, fekm_k, fekm_cl, fekm_hco3, fekm_gluc = fluxes[ 18 ]
     fevm = fluxes[ 19 ]
 
-    feks_c_na, feks_c_cl, feks_c_k, feks_c_hco3, feks_c_gluc = fluxes[ 20 ]
-    feks_na, feks_cl, feks_k, feks_hco3, feks_gluc = fluxes[ 21 ]
+    feks_c_na, feks_c_k, feks_c_cl, feks_c_hco3, feks_c_gluc = fluxes[ 20 ]
+    feks_na, feks_k, feks_cl, feks_hco3, feks_gluc = fluxes[ 21 ]
     fevs = fluxes[ 22 ]
 
     No_KCl = {'na':[ fekm_na[ -1 ], fikm_na[ -1 ], fiks_na[ -1 ], fike_na[ -1 ], feks_na[ -1 ] ],
@@ -1241,31 +1241,31 @@ if Figure_No_Na_HCO3:
 
     na_nagluc_mi, gluc_nagluc_mi = fluxes[ 0 ]
     cl_clhco3_mi, hco3_clhco3_mi = fluxes[ 1 ]
-    na_active_transport_mi, cl_active_transport_mi, k_active_transport_mi, hco3_active_transport_mi, gluc_active_transport_mi = \
+    na_active_transport_mi, k_active_transport_mi, cl_active_transport_mi, hco3_active_transport_mi, gluc_active_transport_mi = \
         fluxes[ 2 ]
-    fikm_c_na, fikm_c_cl, fikm_c_k, fikm_c_hco3, fikm_c_gluc = fluxes[ 3 ]
-    fikm_na, fikm_cl, fikm_k, fikm_hco3, fikm_gluc = fluxes[ 4 ]
+    fikm_c_na, fikm_c_k, fikm_c_cl, fikm_c_hco3, fikm_c_gluc = fluxes[ 3 ]
+    fikm_na, fikm_k, fikm_cl, fikm_hco3, fikm_gluc = fluxes[ 4 ]
     fivm = fluxes[ 5 ]
     k_kcl_is, cl_kcl_is = fluxes[ 6 ]
     na_nak_is, k_nak_is = fluxes[ 7 ]
     na_nacl_hco3_is, cl_nacl_hco3_is, hco3_nacl_hco3_is = fluxes[ 8 ]
     na_nahco3_is, hco3_nahco3_is = fluxes[ 9 ]
-    na_active_transport_is, cl_active_transport_is, k_active_transport_is, hco3_active_transport_is, gluc_active_transport_is = \
+    na_active_transport_is, k_active_transport_is, cl_active_transport_is, hco3_active_transport_is, gluc_active_transport_is = \
         fluxes[ 10 ]
-    fiks_c_na, fiks_c_cl, fiks_c_k, fiks_c_hco3, fiks_c_gluc = fluxes[ 11 ]
-    fiks_na, fiks_cl, fiks_k, fiks_hco3, fiks_gluc = fluxes[ 12 ]
+    fiks_c_na, fiks_c_k, fiks_c_cl, fiks_c_hco3, fiks_c_gluc = fluxes[ 11 ]
+    fiks_na, fiks_k, fiks_cl, fiks_hco3, fiks_gluc = fluxes[ 12 ]
     fivs = fluxes[ 13 ]
 
-    fike_c_na, fike_c_cl, fike_c_k, fike_c_hco3, fike_c_gluc = fluxes[ 14 ]
-    fike_na, fike_cl, fike_k, fike_hco3, fike_gluc = fluxes[ 15 ]
+    fike_c_na, fike_c_k, fike_c_cl, fike_c_hco3, fike_c_gluc = fluxes[ 14 ]
+    fike_na, fike_k, fike_cl, fike_hco3, fike_gluc = fluxes[ 15 ]
     five = fluxes[ 16 ]
 
-    fekm_c_na, fekm_c_cl, fekm_c_k, fekm_c_hco3, fekm_c_gluc = fluxes[ 17 ]
-    fekm_na, fekm_cl, fekm_k, fekm_hco3, fekm_gluc = fluxes[ 18 ]
+    fekm_c_na, fekm_c_k, fekm_c_cl, fekm_c_hco3, fekm_c_gluc = fluxes[ 17 ]
+    fekm_na, fekm_k, fekm_cl, fekm_hco3, fekm_gluc = fluxes[ 18 ]
     fevm = fluxes[ 19 ]
 
-    feks_c_na, feks_c_cl, feks_c_k, feks_c_hco3, feks_c_gluc = fluxes[ 20 ]
-    feks_na, feks_cl, feks_k, feks_hco3, feks_gluc = fluxes[ 21 ]
+    feks_c_na, feks_c_k, feks_c_cl, feks_c_hco3, feks_c_gluc = fluxes[ 20 ]
+    feks_na, feks_k, feks_cl, feks_hco3, feks_gluc = fluxes[ 21 ]
     fevs = fluxes[ 22 ]
 
     No_na_hco3 = {'na':[ fekm_na[ -1 ], fikm_na[ -1 ], fiks_na[ -1 ], fike_na[ -1 ], feks_na[ -1 ] ],
