@@ -1474,6 +1474,21 @@ if Figure_6A:
     )
     chart.show()
 
+def concentration_mmol(records, solute):
+    """Convert each writer's single concentration from mol/L to mmol/L."""
+    result = []
+    for index, record in enumerate(records, start=1):
+        values = np.asarray(record.get(solute))
+        error = f"Expected one finite {solute} concentration in record {index}"
+        if values.shape != (1,) or values.dtype.kind not in "iuf":
+            raise ValueError(error)
+        value = 1e3 * float(values[0])
+        if not np.isfinite(value):
+            raise ValueError(error)
+        result.append(value)
+    return result
+
+
 if Figure_6B:
     f = open('C:/Users/lnor300/Documents/BondGraph_Project/Leyla_BondGraph_W_PCT_E_Model/W_PCT_E_PYTHON/MI_Receptors_Default.py', 'rb')
     read_file = f.read()
@@ -1492,24 +1507,11 @@ if Figure_6B:
     read_file = f.read()
     my_loaded_list2 = pickle.loads(read_file)
     f.close()
-    scale_factor = 1e3
-
-    Na =[ np.array(my_loaded_list0[ 'Na' ]), np.array(my_loaded_list1[ 'Na' ]),
-           np.array(my_loaded_list2[ 'Na' ]) ]
-    Na =[ scale_factor * x for x in Na]
-    K = (
-        np.array(my_loaded_list0[ 'K' ]), np.array(my_loaded_list1[ 'K' ]), np.array(my_loaded_list2[ 'K' ]))
-
-    K =[ scale_factor * x for x in K]
-
-    Cl = (
-        np.array(my_loaded_list0[ 'Cl' ]), np.array(my_loaded_list1[ 'Cl' ]), np.array(my_loaded_list2[ 'Cl' ]))
-
-    Cl =[ scale_factor * x for x in Cl]
-    Gluc = (
-        np.array(my_loaded_list0[ 'Gluc' ]), np.array(my_loaded_list1[ 'Gluc' ]),np.array(my_loaded_list2[ 'Gluc' ]))
-
-    Gluc =[ scale_factor * x for x in Gluc]
+    records = (my_loaded_list0, my_loaded_list1, my_loaded_list2)
+    Na = concentration_mmol(records, "Na")
+    K = concentration_mmol(records, "K")
+    Cl = concentration_mmol(records, "Cl")
+    Gluc = concentration_mmol(records, "Gluc")
 
     df = pd.DataFrame({
         'index':[ "(a) Original", "(b) NaK = 0", "(c) KCl = 0" ],
@@ -1649,27 +1651,11 @@ if Figure_8B:
     read_file = f.read()
     my_loaded_list2 = pickle.loads(read_file)
     f.close()
-    scale_factor = 1e3
-
-
-
-    Na =[ np.array(my_loaded_list0[ 'Na' ]), np.array(my_loaded_list1[ 'Na' ]),
-           np.array(my_loaded_list2[ 'Na' ]) ]
-    Na =[ scale_factor * x for x in Na]
-    K = (
-        np.array(my_loaded_list0[ 'K' ]), np.array(my_loaded_list1[ 'K' ]), np.array(my_loaded_list2[ 'K' ]))
-
-    K =[ scale_factor * x for x in K]
-
-    Cl = (
-        np.array(my_loaded_list0[ 'Cl' ]), np.array(my_loaded_list1[ 'Cl' ]), np.array(my_loaded_list2[ 'Cl' ]))
-
-    Cl =[ scale_factor * x for x in Cl]
-    Gluc = (
-        np.array(my_loaded_list0[ 'Gluc' ]), np.array(my_loaded_list1[ 'Gluc' ]),np.array(my_loaded_list2[ 'Gluc' ]))
-
-    Gluc =[ scale_factor * x for x in Gluc]
-
+    records = (my_loaded_list0, my_loaded_list1, my_loaded_list2)
+    Na = concentration_mmol(records, "Na")
+    K = concentration_mmol(records, "K")
+    Cl = concentration_mmol(records, "Cl")
+    Gluc = concentration_mmol(records, "Gluc")
 
     df = pd.DataFrame({
         'index':[ "(a) Original", "(b) SGLT = 0", "(c) ClHCO3 = 0"],
