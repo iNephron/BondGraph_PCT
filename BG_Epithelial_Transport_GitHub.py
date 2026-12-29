@@ -537,7 +537,7 @@ if Figure_No_ClHCO3:
     flx_Epithelial_Convective_na = fekm_c_na[ -1 ] + fikm_c_na[ -1 ]
     flx_Epithelial_Passive_na = flx_Epithelial_na - flx_Epithelial_Convective_na
     epithelial_flx_variation_na_No_ClHCO3 = {'flx_Epithelial_na': flx_Epithelial_na, 'flx_Epithelial_Convective_na':flx_Epithelial_Convective_na,'flx_Epithelial_Passive_na':flx_Epithelial_Passive_na,
-                                            'na_nagluc_mi': 0}
+                                            'na_nagluc_mi': na_nagluc_mi[-1]}
 
     from collections import defaultdict
     Figure_No_ClHCO3 = defaultdict(list)
